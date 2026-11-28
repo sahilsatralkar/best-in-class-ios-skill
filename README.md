@@ -1,6 +1,6 @@
 # Best-in-Class iOS Skill
 
-An Agent Skill for designing, implementing, and reviewing native iOS and iPadOS apps in SwiftUI and UIKit. Give your agent a screen, a user task, or a symptom. The skill helps it trace the interaction through your project and identify what to verify on a simulator or device.
+An Agent Skill for designing, implementing, and reviewing native iOS and iPadOS apps in SwiftUI and UIKit. Give your agent a screen, a user task, or a symptom. The skill helps it trace the interaction through your project and identify what to verify on a simulator or device. If your agent can read Markdown, you can also share the [agent instructions](AGENTS.md) and the relevant app code directly.
 
 This independent skill was inspired by Jordan Morgan’s *A Best-in-Class iOS App*. Jordan makes the full book series and companion Xcode project available for free. [Download the book and samples from the author](https://www.bestinclassiosapp.com/#downloads)
 
@@ -51,7 +51,11 @@ From this clone, package the committed skill for upload.
 git archive --format=zip --output=best-in-class-ios-skill.zip HEAD:skills best-in-class-ios-skill
 ```
 
-With Skills and code execution enabled for your Claude account, open **Customize → Skills → + → Create skill → Upload a skill**. Select `best-in-class-ios-skill.zip` and enable it. In a chat, attach the relevant Swift files or paste a view and its action handler, then ask Claude to use the skill. [Claude custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+With Skills and code execution enabled for your Claude account, open **Customize → Skills → + → Create skill → Upload a skill**. Select `best-in-class-ios-skill.zip` and enable it. [Claude custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+To verify the upload without sending a chat message, open the uploaded item. In the **Plugins** view, look for **✓ Added** and the entry `best-in-class-ios-skill` under **Skills**.
+
+When you want a review, attach the relevant Swift files and ask, for example, “Use best-in-class-ios-skill to review this form and its Save handler. After an invalid save, can a VoiceOver user reach the first error? Give source locations and a device check.”
 
 ### Use the Markdown directly
 
@@ -62,6 +66,14 @@ For an agent that can read your workspace, give it the path to `SKILL.md` in you
 > Read `skills/best-in-class-ios-skill/SKILL.md` and follow its links relative to that file. Use the relevant guide to review the attached SwiftUI search screen. Check what happens when an older request finishes last. Explain the fix and give me a way to reproduce the problem.
 
 For a text-only chat, paste the skill entry point and the relevant guide from the list below, followed by your task and the source code or design you want reviewed. For example, a VoiceOver focus review needs the accessibility guide, the form, and its validation handler. If the agent has no simulator access, ask for device checks you can run.
+
+## Verified compatibility
+
+| Client or workflow | What was verified |
+| --- | --- |
+| Codex CLI 0.154.0, Claude Code 2.1.332, Gemini CLI 0.71.1, GitHub Copilot CLI 1.0.117 | Each client discovered the skill from a project installation. |
+| Claude.ai | The ZIP upload appeared as **Added**, with the expected skill name and `SKILL.md` entry. |
+| Direct Markdown | A review of a SwiftUI search race followed the entry point into the interaction and responsiveness guides and produced a fix and reproduction steps. |
 
 ## Usage examples
 
