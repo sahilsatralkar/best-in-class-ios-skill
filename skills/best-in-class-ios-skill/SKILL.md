@@ -1,6 +1,6 @@
 ---
 name: best-in-class-ios-skill
-description: Plan, implement, or review the user-facing quality of a native iOS or iPadOS flow in SwiftUI or UIKit. Use for requests about app polish, interaction and navigation design, accessibility in a real task, responsiveness, or fitting a system feature such as widgets, sharing, or sync into an app.
+description: Design, implement, or review SwiftUI and UIKit flows for iOS and iPadOS. Use for app polish, navigation, accessibility, responsiveness, and system integrations such as widgets, sharing, or sync.
 ---
 
 # Best-in-Class iOS Skill

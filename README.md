@@ -1,47 +1,76 @@
 # Best-in-Class iOS Skill
 
-A Codex skill for designing, implementing, and reviewing native iOS and iPadOS apps in SwiftUI and UIKit. Give it a screen, a user task, or a symptom. It traces the interaction through your project and identifies how to verify the result on a simulator or device.
+An Agent Skill for designing, implementing, and reviewing native iOS and iPadOS apps in SwiftUI and UIKit. Give your agent a screen, a user task, or a symptom. The skill helps it trace the interaction through your project and identify what to verify on a simulator or device.
 
 This independent skill was inspired by Jordan Morgan’s *A Best-in-Class iOS App*. Jordan makes the full book series and companion Xcode project available for free. [Download the book and samples from the author](https://www.bestinclassiosapp.com/#downloads)
 
 ## Installation
 
-Clone this repository on your Mac. While it is private, sign in with a GitHub account that has access.
+Claude Code, Codex, and other clients that support Agent Skills load the same `SKILL.md` and `references/` folder. The optional `agents/openai.yaml` supplies the display name and suggested prompt for Codex. Claude.ai accepts the skill folder as a ZIP. For a chat or agent with no skill installer, see [Use the Markdown directly](#use-the-markdown-directly). [Agent Skills specification](https://agentskills.io/specification)
+
+For the installation commands, clone this repository and run them from the clone. A private clone requires a GitHub account with access.
 
 ```sh
 git clone https://github.com/sahilsatralkar/best-in-class-ios-skill.git
 cd best-in-class-ios-skill
 ```
 
-Choose one location for the skill. Both options below run from the cloned repository.
+### Claude Code, Codex, Gemini CLI, and GitHub Copilot CLI
 
-### For all your projects
+Choose one destination assignment from the table and run it in your shell. For a team installation, replace `/path/to/your/ios-project` with the root of the app repository.
 
-```sh
-mkdir -p "$HOME/.agents/skills"
-cp -R skills/best-in-class-ios-skill "$HOME/.agents/skills/"
-```
+| Agent | For all your local projects | For one project or team |
+| --- | --- | --- |
+| Claude Code | `skills_dir="$HOME/.claude/skills"` | `skills_dir="/path/to/your/ios-project/.claude/skills"` |
+| Codex, Gemini CLI with Agent Skills support, GitHub Copilot CLI | `skills_dir="$HOME/.agents/skills"` | `skills_dir="/path/to/your/ios-project/.agents/skills"` |
 
-### For one project or team
-
-Set `app_repo` to the root of your iOS project. Commit the copied skill directory there to share it with teammates.
+Copy the whole folder so the agent can follow the links in `SKILL.md` to the seven guides.
 
 ```sh
-app_repo="/absolute/path/to/your/ios-project"
-mkdir -p "$app_repo/.agents/skills"
-cp -R skills/best-in-class-ios-skill "$app_repo/.agents/skills/"
+mkdir -p "$skills_dir" && cp -R skills/best-in-class-ios-skill "$skills_dir/"
 ```
 
-Open a new Codex chat in the iOS project. Type `$best-in-class-ios-skill` and select **Best-in-Class iOS Skill**. To update an unmodified installation, run `git pull --ff-only` in this clone and repeat the same copy command. [Codex skill discovery](https://developers.openai.com/codex/skills)
+For a team installation, commit the copied folder in the app repository. To update an unmodified installation, run `git pull --ff-only` in this clone and repeat the copy command for the same destination.
+
+Open a session in your iOS project and try one of these entry points.
+
+| Agent | How to use the skill |
+| --- | --- |
+| Claude Code | Enter `/best-in-class-ios-skill Review the checkout form for VoiceOver focus after a failed save.` [Claude Code skills](https://code.claude.com/docs/en/skills) |
+| Codex | Type `$best-in-class-ios-skill`, select the skill, and describe the task. [Codex skills](https://developers.openai.com/codex/skills) |
+| Gemini CLI | In a trusted project, use `/skills list` to confirm discovery. Ask it to use `best-in-class-ios-skill` for the task. [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot CLI | Check discovery with `/skills get best-in-class-ios-skill`. Include `/best-in-class-ios-skill` in the prompt with the flow you want reviewed. [GitHub Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+
+For another client that implements Agent Skills, copy the same folder into its documented skill directory and use its discovery or invocation mechanism.
+
+### Claude.ai
+
+From this clone, package the committed skill for upload.
+
+```sh
+git archive --format=zip --output=best-in-class-ios-skill.zip HEAD:skills best-in-class-ios-skill
+```
+
+With Skills and code execution enabled for your Claude account, open **Customize → Skills → + → Create skill → Upload a skill**. Select `best-in-class-ios-skill.zip` and enable it. In a chat, attach the relevant Swift files or paste a view and its action handler, then ask Claude to use the skill. [Claude custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+### Use the Markdown directly
+
+For an agent that can read your workspace, give it the path to `SKILL.md` in your clone or installed folder. This example assumes the agent can read this repository.
+
+> Read `skills/best-in-class-ios-skill/SKILL.md` and follow its links relative to that file. Use the relevant guide to review the attached SwiftUI search screen. Check what happens when an older request finishes last. Explain the fix and give me a way to reproduce the problem.
+
+For a text-only chat, paste the skill entry point and the relevant guide from the list below, followed by your task and the source code or design you want reviewed. For example, a VoiceOver focus review needs the accessibility guide, the form, and its validation handler. If the agent has no simulator access, ask for device checks you can run.
 
 ## Usage examples
 
+After loading the skill, use the same prompts in any client.
+
 | Task | Prompt to try |
 | --- | --- |
-| Review accessibility | `Use $best-in-class-ios-skill to review the checkout form with VoiceOver. After an invalid save, can someone find and correct the first error? Give me findings and reproduction steps. Keep this read-only.` |
-| Implement a fix | `Use $best-in-class-ios-skill to fix search in the places list. Keep cached results visible during refresh and make sure a slow response cannot replace a newer query. Run the relevant tests.` |
-| Make a design decision | `Use $best-in-class-ios-skill to design an iPad collection editor. A curator needs to compare two records and keep an unfinished edit when the window narrows. Recommend a navigation structure and explain how to test it.` |
-| Diagnose a system integration | `Use $best-in-class-ios-skill to find out why our second widget previews in Xcode but never appears in the gallery. Trace the widget from its source file to the installed containing app.` |
+| Review accessibility | Review the checkout form with VoiceOver. After an invalid save, can someone find and correct the first error? Give me findings and reproduction steps. Keep this read-only. |
+| Implement a fix | Fix search in the places list. Keep cached results visible during refresh and make sure a slow response cannot replace a newer query. Run the relevant tests. |
+| Make a design decision | Design an iPad collection editor. A curator needs to compare two records and keep an unfinished edit when the window narrows. Recommend a navigation structure and explain how to test it. |
+| Diagnose a system integration | Find out why our second widget previews in Xcode but never appears in the gallery. Trace the widget from its source file to the installed containing app. |
 
 ## What the skill covers
 
