@@ -30,7 +30,14 @@ Copy the whole folder so the agent can follow the links in `SKILL.md` to the sev
 mkdir -p "$skills_dir" && cp -R skills/best-in-class-ios-skill "$skills_dir/"
 ```
 
-For a team installation, commit the copied folder in the app repository. To update an unmodified installation, run `git pull --ff-only` in this clone and repeat the copy command for the same destination.
+For a team installation, commit the copied folder in the app repository.
+
+To update an unmodified installation, set `skills_dir` to the same destination you used above and run this from the root of your clone. The sync replaces changed files and removes retired files inside the installed `best-in-class-ios-skill/` folder.
+
+```sh
+git pull --ff-only &&
+  rsync -a --checksum --delete skills/best-in-class-ios-skill/ "${skills_dir:?Set skills_dir to your installation destination}/best-in-class-ios-skill/"
+```
 
 Open a session in your iOS project and try one of these entry points.
 
