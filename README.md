@@ -77,14 +77,20 @@ For a text-only chat, paste the skill entry point and the relevant guide from th
 
 ## Usage examples
 
-After loading the skill, use the same prompts in any client.
+After loading the skill, paste a prompt into your agent and point it to the relevant screen, action handler, or Xcode target. Replace the example feature names with ones from your app.
 
 | Task | Prompt to try |
 | --- | --- |
-| Review accessibility | Review the checkout form with VoiceOver. After an invalid save, can someone find and correct the first error? Give me findings and reproduction steps. Keep this read-only. |
-| Implement a fix | Fix search in the places list. Keep cached results visible during refresh and make sure a slow response cannot replace a newer query. Run the relevant tests. |
-| Make a design decision | Design an iPad collection editor. A curator needs to compare two records and keep an unfinished edit when the window narrows. Recommend a navigation structure and explain how to test it. |
-| Diagnose a system integration | Find out why our second widget previews in Xcode but never appears in the gallery. Trace the widget from its source file to the installed containing app. |
+| iPad navigation | Design an iPad collection editor. A curator needs to compare two records and keep an unfinished edit when the window narrows. Recommend a navigation structure and explain how to test it. |
+| VoiceOver form validation | Review the checkout form with VoiceOver. After an invalid save, can someone find and correct the first error? Give me findings and reproduction steps. Keep this read-only. |
+| Dynamic Type layout | At the largest accessibility text size, the delivery address pushes the Edit button offscreen on a small iPhone. Adapt the row so the full address is readable and Edit is reachable. Check it with a long address at both default and maximum text sizes. |
+| Stale search results | Fix search in the places list. Keep cached results visible during refresh. Add a test that holds the response for “San”, returns “Santa Fe” first, then releases “San”. The list should still show results for “Santa Fe”. |
+| Scrolling performance | Our UIKit photo grid stutters the first time thumbnails appear. Use the attached Instruments trace to identify what stalls a frame, then suggest the smallest fix. Explain how to compare the same scroll on the same device with a cold image cache. |
+| Undo after a list change | The same song appears twice in a playlist. Delete the second occurrence, insert another track at the top, then tap Undo. Fix the undo handler so it restores the removed occurrence between its original neighbors. Verify the first occurrence stays in place relative to the other tracks. |
+| StoreKit purchases | Review our subscription screen for Ask to Buy. Follow a pending purchase through app termination and later approval. Use StoreKit testing to check that premium access stays locked while pending and unlocks after approval without a second purchase. |
+| CloudKit sync | A note sometimes reverts when an upload finishes. Trace what happens if I save “first draft”, edit it to “final draft” while the first save is in flight, then relaunch. Propose a fix and a test that checks the final text on both devices after sync. |
+| Universal links | Opening a shared recipe link from a terminated app briefly shows the recipe, then jumps back to yesterday’s selection. Trace link handling and scene restoration. Verify that the linked recipe opens once on cold launch and when the app is already running. |
+| Widget gallery | Find out why our second widget previews in Xcode but never appears in the gallery. Trace its source file, target membership, and widget bundle. Give me the steps to verify the fix from a fresh install of the containing app. |
 
 ## What the skill covers
 
