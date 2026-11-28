@@ -108,6 +108,8 @@ The entry point routes each task to the relevant guide. You can also read the gu
 
 Jordan Morgan wrote *A Best-in-Class iOS App* and its companion samples. The skill and guides are independently written. The chapter audit maps the 58th edition (v1.2.0) to those guides, with examples of how techniques from the five sample targets apply to other apps. [Chapter audit](CHAPTER-AUDIT.md) · [Jordan Morgan’s free downloads](https://www.bestinclassiosapp.com/#downloads)
 
+This skill was created using GPT 6.2 Astra Ultra.
+
 ## License
 
 The original skill and documentation are available under the MIT License. You may use, modify, and redistribute them, including commercially, with the copyright and permission notice included in copies or substantial portions. The book and companion project are distributed separately by Jordan Morgan. [MIT License](LICENSE)
