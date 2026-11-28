@@ -38,7 +38,7 @@ Open a session in your iOS project and try one of these entry points.
 | --- | --- |
 | Claude Code | Enter `/best-in-class-ios-skill Review the checkout form for VoiceOver focus after a failed save.` [Claude Code skills](https://code.claude.com/docs/en/skills) |
 | Codex | Type `$best-in-class-ios-skill`, select the skill, and describe the task. [Codex skills](https://developers.openai.com/codex/skills) |
-| Gemini CLI | In a trusted project, use `/skills list` to confirm discovery. Ask it to use `best-in-class-ios-skill` for the task. [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+| Gemini CLI | From the trusted project, run `gemini skills list` in the terminal or `/skills list` in a session. Look for `best-in-class-ios-skill [Enabled]` and check its location. Ask Gemini to use it for the task. [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
 | GitHub Copilot CLI | Check discovery with `/skills get best-in-class-ios-skill`. Include `/best-in-class-ios-skill` in the prompt with the flow you want reviewed. [GitHub Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 
 For another client that implements Agent Skills, copy the same folder into its documented skill directory and use its discovery or invocation mechanism.
@@ -54,6 +54,8 @@ git archive --format=zip --output=best-in-class-ios-skill.zip HEAD:skills best-i
 With Skills and code execution enabled for your Claude account, open **Customize → Skills → + → Create skill → Upload a skill**. Select `best-in-class-ios-skill.zip` and enable it. In a chat, attach the relevant Swift files or paste a view and its action handler, then ask Claude to use the skill. [Claude custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ### Use the Markdown directly
+
+When sharing this repository with an agent, point it to [AGENTS.md](AGENTS.md) and describe the iOS task. That file directs it to the skill, the relevant guide, and the app code it needs.
 
 For an agent that can read your workspace, give it the path to `SKILL.md` in your clone or installed folder. This example assumes the agent can read this repository.
 
